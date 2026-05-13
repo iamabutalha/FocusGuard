@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "FocusGuard",
+  "version": "3.0.0",
+  "description": "Block distractions instantly on YouTube, Instagram, Facebook, Reddit, Twitter, Quora & TikTok.",
+  "permissions": ["storage", "tabs", "alarms", "scripting", "notifications"],
+  "host_permissions": [
+    "*://*.youtube.com/*", "*://*.twitter.com/*", "*://*.x.com/*",
+    "*://*.instagram.com/*", "*://*.facebook.com/*",
+    "*://*.reddit.com/*", "*://*.quora.com/*", "*://*.tiktok.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    { "matches": ["*://*.youtube.com/*"],                    "js": ["content/youtube.js"],   "run_at": "document_start" },
+    { "matches": ["*://*.twitter.com/*","*://*.x.com/*"],    "js": ["content/twitter.js"],   "run_at": "document_start" },
+    { "matches": ["*://*.instagram.com/*"],                  "js": ["content/instagram.js"], "run_at": "document_start" },
+    { "matches": ["*://*.facebook.com/*"],                   "js": ["content/facebook.js"],  "run_at": "document_start" },
+    { "matches": ["*://*.reddit.com/*"],                     "js": ["content/reddit.js"],    "run_at": "document_start" },
+    { "matches": ["*://*.quora.com/*"],                      "js": ["content/quora.js"],     "run_at": "document_start" },
+    { "matches": ["*://*.tiktok.com/*"],                     "js": ["content/tiktok.js"],    "run_at": "document_start" }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["pages/blocked.html", "pages/blocked.js"], "matches": ["<all_urls>"] }
+  ]
+}
